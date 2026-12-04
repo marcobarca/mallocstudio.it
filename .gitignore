@@ -1,0 +1,7 @@
+# Local notes and editor/OS files
+CLAUDE.local.md
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
