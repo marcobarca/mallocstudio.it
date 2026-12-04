@@ -193,9 +193,9 @@ nav .wrap{transition:height .3s}
 .scenes .pk circle{fill:var(--amber)}
 .scenes .pulse{fill:var(--amber);animation:blink 1.2s steps(1) infinite}
 @media (max-width:860px),(prefers-reduced-motion:reduce){
-.scenes .scene{display:none}
-.scenes .scene[data-p="4"]{display:block;opacity:1}
-.scenes [data-k]{opacity:1!important;stroke-dashoffset:0!important}
+.build-art .scene{display:none}
+.build-art .scene[data-p="4"]{display:block;opacity:1}
+.build-art [data-k]{opacity:1!important;stroke-dashoffset:0!important}
 }
 @media (min-width:861px) and (prefers-reduced-motion:no-preference){
 .pin{height:420vh;padding:0}
