@@ -300,3 +300,30 @@ nav ul{display:none}
 .pill{transition:none}
 }
 .hero>.wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+html,body{overflow-x:clip}
+@media (max-width:860px){
+.hero>.wrap{grid-template-columns:minmax(0,1fr);padding-top:136px;padding-bottom:56px;gap:48px}
+.hero h1{font-size:clamp(40px,11vw,64px)}
+.hero-sub{font-size:17px;line-height:27px;margin:20px 0 28px}
+.hero-art{max-width:440px;justify-self:start}
+nav .wrap,nav.scrolled .wrap{height:72px}
+.svc .wrap,.process .wrap,.contact>.wrap{grid-template-columns:minmax(0,1fr)}
+.svc .h2{margin:16px 0 32px}
+.svc-item h3{font-size:19px;gap:14px}
+.svc-item p{padding-left:0;font-size:15px}
+.svc-item.active p{max-height:240px}
+.svc-art{width:100%;max-width:360px;margin:0 auto}
+.phase h3{font-size:30px;margin:0 0 12px}
+.phase p{font-size:16px;line-height:25px}
+.work,.contact{min-height:0}
+.work{padding:96px 0 64px}
+.case{display:block;margin-bottom:48px}
+.case-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.case-nums dt{font-size:22px}
+.case-nums dd{font-size:13px;line-height:18px}
+.contact>.wrap{padding-top:96px}
+.contact-info div{grid-template-columns:1fr;gap:4px;padding:16px 0}
+.contact-info dd{overflow-wrap:anywhere}
+footer .wrap{flex-direction:column;align-items:flex-start!important;gap:10px}
+footer{font-size:13px;line-height:20px}
+}
