@@ -373,3 +373,7 @@ nav .nav-cta{display:none}
 .hero>.wrap{padding-top:108px;padding-bottom:32px;gap:32px}
 .hero-art{max-width:min(440px,calc(38svh*520/380))}
 }
+/* Phones: progress bars sit at the bottom of the pinned screen, under the drawings */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+.process .pin-bar,.svc-bar,.work-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:max(28px,env(safe-area-inset-bottom));margin:0}
+}
