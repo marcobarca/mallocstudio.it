@@ -10,6 +10,7 @@
   const DOT_LABELS = { hero: 'Home', servizi: 'Servizi', progetti: 'Progetti', contatti: 'Contatti' };
 
   let stops = [];
+  let starts = []; // top of each section: going up lands only on these
   let moving = false;
   let queued = 0;
 
@@ -37,6 +38,7 @@
       }
     });
     list.push(max);
+    starts = [...sections()].map((el) => Math.round(Math.min(max, el.getBoundingClientRect().top + scrollY)));
     stops = [...new Set(list.map((v) => Math.round(Math.min(max, Math.max(0, v)))))].sort((a, b) => a - b);
   };
 
@@ -77,6 +79,13 @@
 
   const go = (dir) => {
     if (!stops.length) buildStops();
+    // Phones: going up skips the inner steps: straight to the top of the section, where
+    // its progress starts over; one more step up reaches the previous section.
+    if (dir < 0 && innerWidth <= 860) {
+      const prev = starts.filter((y) => y < scrollY - 4).pop();
+      if (prev !== undefined) tween(prev);
+      return;
+    }
     const i = nearest();
     const atStop = Math.abs(stops[i] - scrollY) < 4;
     let j = atStop ? i + dir : dir > 0 ? (stops[i] > scrollY ? i : i + 1) : stops[i] < scrollY ? i : i - 1;
