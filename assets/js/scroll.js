@@ -56,7 +56,7 @@
   };
 
   // Starts moving at once with an ease-out, so there is no perceived lag.
-  const tween = (to) => {
+  const tween = (to, done) => {
     moving = true;
     const from = scrollY;
     const delta = to - from;
@@ -68,6 +68,7 @@
       scrollTo(0, from + delta * ease(k));
       if (k < 1) return requestAnimationFrame(step);
       moving = false;
+      if (done) done();
       if (queued) {
         const dir = queued;
         queued = 0;
@@ -83,7 +84,15 @@
     // its progress starts over; one more step up reaches the previous section.
     if (dir < 0 && innerWidth <= 860) {
       const prev = starts.filter((y) => y < scrollY - 4).pop();
-      if (prev !== undefined) tween(prev);
+      if (prev === undefined) return;
+      // Sections are already reset while the page climbs, no visible rewind.
+      const root = document.documentElement;
+      root.classList.add('going-up');
+      dispatchEvent(new Event('scroll'));
+      tween(prev, () => {
+        root.classList.remove('going-up');
+        dispatchEvent(new Event('scroll'));
+      });
       return;
     }
     const i = nearest();
