@@ -79,9 +79,9 @@
 
   const go = (dir) => {
     if (!stops.length) buildStops();
-    // Going up skips the inner steps: straight to the top of the section, where
+    // Phones: going up skips the inner steps: straight to the top of the section, where
     // its progress starts over; one more step up reaches the previous section.
-    if (dir < 0) {
+    if (dir < 0 && innerWidth <= 860) {
       const prev = starts.filter((y) => y < scrollY - 4).pop();
       if (prev !== undefined) tween(prev);
       return;
