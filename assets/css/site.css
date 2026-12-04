@@ -367,3 +367,9 @@ nav .nav-cta{display:none}
 .work-bar{display:block;height:2px;background:#2a2a22;margin-top:8px;position:relative;overflow:hidden}
 .work-bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--p,.5));transition:transform .5s cubic-bezier(.2,.7,0,1)}
 }
+/* Phones: the first screen fits the viewport, so one swipe leaves it */
+@media (max-width:860px){
+.hero{min-height:100vh;min-height:100svh}
+.hero>.wrap{padding-top:108px;padding-bottom:32px;gap:32px}
+.hero-art{max-width:min(440px,calc(38svh*520/380))}
+}

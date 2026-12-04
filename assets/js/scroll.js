@@ -29,8 +29,11 @@
         for (let i = 0; i < n; i++) list.push(top + ((h - vh) * i) / (n - 1));
       } else {
         list.push(top);
-        for (let y = top + vh * 0.85; y < top + h - vh; y += vh * 0.85) list.push(y);
-        if (h > vh) list.push(top + h - vh);
+        // A section only slightly taller than the screen gets no extra step.
+        if (h - vh > vh * 0.25) {
+          for (let y = top + vh * 0.85; y < top + h - vh; y += vh * 0.85) list.push(y);
+          list.push(top + h - vh);
+        }
       }
     });
     list.push(max);
@@ -134,7 +137,10 @@
   addEventListener(
     'touchmove',
     (e) => {
-      if (touchY !== null && e.cancelable) e.preventDefault();
+      if (touchY === null) return;
+      // At the top, pulling down is left to the browser (pull to refresh).
+      if (scrollY <= 0 && e.touches[0].clientY > touchY) return (touchY = null);
+      if (e.cancelable) e.preventDefault();
     },
     { passive: false },
   );
