@@ -20,8 +20,12 @@
     sections().forEach((el) => {
       const top = el.getBoundingClientRect().top + scrollY;
       const h = el.offsetHeight;
-      if (el.classList.contains('process') && pinned()) {
-        const n = el.querySelectorAll('.scene').length;
+      const phone = innerWidth <= 860 && !reduced();
+      const steps = el.classList.contains('process') && pinned() ? '.scene'
+        : phone && el.classList.contains('svc') ? '.svc-item'
+        : phone && el.classList.contains('work') ? '.case' : null;
+      if (steps) {
+        const n = el.querySelectorAll(steps).length;
         for (let i = 0; i < n; i++) list.push(top + ((h - vh) * i) / (n - 1));
       } else {
         list.push(top);
