@@ -1,8 +1,11 @@
-// Step scrolling on desktop: one gesture moves exactly one step (a section, or
-// a phase inside "Come lavoriamo"). Going down is limited to one step at a time;
+// Step scrolling: one gesture (wheel, key or touch swipe) moves exactly one step
+// (a section, a screenful of a tall section, or a phase inside the pinned
+// "Come lavoriamo" on desktop). Going down is limited to one step at a time;
 // going up can queue steps. Also renders the side dots and handles anchor links.
 (() => {
-  const enabled = () => innerWidth > 860 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enabled = () => innerWidth > 860 && !reduced();
+  const pinned = enabled; // "Come lavoriamo" is pinned only on desktop
   const sections = () => document.querySelectorAll('header.hero, main > section');
   const DOT_LABELS = { hero: 'Home', servizi: 'Servizi', progetti: 'Progetti', contatti: 'Contatti' };
 
@@ -17,7 +20,7 @@
     sections().forEach((el) => {
       const top = el.getBoundingClientRect().top + scrollY;
       const h = el.offsetHeight;
-      if (el.classList.contains('process')) {
+      if (el.classList.contains('process') && pinned()) {
         const n = el.querySelectorAll('.scene').length;
         for (let i = 0; i < n; i++) list.push(top + ((h - vh) * i) / (n - 1));
       } else {
@@ -112,6 +115,42 @@
     { passive: false },
   );
 
+  // Touch: a vertical swipe moves one step; native scrolling is suppressed.
+  let touchY = null;
+  let touchX = 0;
+  addEventListener(
+    'touchstart',
+    (e) => {
+      if (reduced() || e.touches.length > 1) return (touchY = null);
+      touchY = e.touches[0].clientY;
+      touchX = e.touches[0].clientX;
+    },
+    { passive: true },
+  );
+  addEventListener(
+    'touchmove',
+    (e) => {
+      if (touchY !== null && e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
+  addEventListener(
+    'touchend',
+    (e) => {
+      if (touchY === null) return;
+      const t = e.changedTouches[0];
+      const dy = touchY - t.clientY;
+      const dx = touchX - t.clientX;
+      touchY = null;
+      if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
+      const dir = Math.sign(dy);
+      if (moving) {
+        if (dir < 0) queued = dir;
+      } else go(dir);
+    },
+    { passive: true },
+  );
+
   addEventListener('keydown', (e) => {
     if (!enabled() || e.target.closest('input,textarea,select')) return;
     const map = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 };
@@ -159,7 +198,7 @@
     a.addEventListener('click', (e) => {
       const href = a.getAttribute('href');
       const target = href === '#' ? document.body : document.querySelector(href);
-      if (!target || !enabled()) return;
+      if (!target || reduced()) return;
       e.preventDefault();
       tween(Math.round(target.getBoundingClientRect().top + scrollY));
     }),
