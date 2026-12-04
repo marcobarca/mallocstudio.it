@@ -1,5 +1,5 @@
-// "Cosa facciamo": the list switches the drawing on the right. It advances on its
-// own until the visitor hovers or clicks an item.
+// "Cosa facciamo": the list switches the drawing on the right when the visitor
+// clicks (or, with a mouse, hovers) an item.
 (() => {
   const items = [...document.querySelectorAll('.svc-item')];
   const arts = [...document.querySelectorAll('.svc-art svg')];
@@ -10,22 +10,11 @@
     arts.forEach((el, k) => el.classList.toggle('show', k === i));
   };
 
-  let current = 0;
-  let userPicked = false;
+  // Only the visitor opens an item: no automatic advance.
   items.forEach((el, i) => {
-    const pick = () => {
-      userPicked = true;
-      current = i;
-      show(i);
-    };
-    el.addEventListener('mouseenter', pick);
-    el.addEventListener('click', pick);
+    el.addEventListener('click', () => show(i));
+    if (matchMedia('(hover: hover)').matches) el.addEventListener('mouseenter', () => show(i));
   });
-  setInterval(() => {
-    if (userPicked) return;
-    current = (current + 1) % items.length;
-    show(current);
-  }, 4000);
 
   // Drawing text keeps the same pixel size as the page text: --k is the
   // viewBox-to-pixel ratio, used by the SVG font sizes in CSS.

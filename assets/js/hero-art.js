@@ -11,11 +11,26 @@
   const HOLD = 4500; // ms between two transitions
   const DURATION = 900; // ms of the transition itself
 
+  // Phones (Safari above all) render the SVG displacement filter badly or not
+  // at all: there the scenes just cross-fade.
+  const simple = matchMedia('(max-width: 860px), (hover: none)').matches;
+
+  const swap = () => {
+    scenes[index].classList.remove('on');
+    index = (index + 1) % scenes.length;
+    const next = scenes[index];
+    next.style.display = 'none'; // force the CSS animations to restart
+    void next.getBoundingClientRect();
+    next.style.display = '';
+    next.classList.add('on');
+  };
+
   let index = 0;
   let busy = false;
 
   const morph = () => {
     if (busy || document.hidden) return;
+    if (simple) return swap();
     busy = true;
     group.setAttribute('filter', 'url(#morph)');
     const t0 = performance.now();
@@ -32,10 +47,7 @@
 
       if (!swapped && t >= 0.5) {
         swapped = true;
-        scenes[index].classList.remove('on');
-        index = (index + 1) % scenes.length;
-        void scenes[index].getBoundingClientRect(); // restart its CSS animations
-        scenes[index].classList.add('on');
+        swap();
       }
 
       if (t < 1) return requestAnimationFrame(frame);
