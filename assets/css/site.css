@@ -377,3 +377,5 @@ nav .nav-cta{display:none}
 @media (max-width:860px) and (prefers-reduced-motion:no-preference){
 .process .pin-bar,.svc-bar,.work-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:max(28px,env(safe-area-inset-bottom));margin:0}
 }
+/* Phones: while climbing, sections jump to their first step without transitions */
+.going-up .pin-bar i,.going-up .svc-item,.going-up .svc-art svg,.going-up .case,.going-up .phase,.going-up .scenes .scene{transition:none!important}

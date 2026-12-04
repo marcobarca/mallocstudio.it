@@ -5,6 +5,8 @@
 //   data-out="a,b"     element fades and shrinks away between a and b
 // Scenes reset when the section leaves the viewport, so they replay on return.
 (() => {
+  // While the page climbs on a phone, every section shows its first step.
+  const climbing = () => document.documentElement.classList.contains('going-up');
   const section = document.querySelector('.process');
   if (!section) return;
   const scenes = [...section.querySelectorAll('.scene')];
@@ -67,7 +69,7 @@
       return;
     }
     const progress = clamp01(-r.top / (r.height - innerHeight));
-    const i = Math.min(N - 1, Math.round(progress * (N - 1)));
+    const i = climbing() ? 0 : Math.min(N - 1, Math.round(progress * (N - 1)));
     bar.style.setProperty('--p', (i + 1) / N);
     if (i === current) return;
     current = i;

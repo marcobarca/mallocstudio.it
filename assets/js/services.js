@@ -2,6 +2,8 @@
 // visitor clicks (or, with a mouse, hovers) an item; on phones the section is
 // pinned and each swipe moves to the next service.
 (() => {
+  // While the page climbs on a phone, every section shows its first step.
+  const climbing = () => document.documentElement.classList.contains('going-up');
   const items = [...document.querySelectorAll('.svc-item')];
   const arts = [...document.querySelectorAll('.svc-art svg')];
   if (!items.length) return;
@@ -23,7 +25,7 @@
     if (!pinned()) return;
     const r = section.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    const i = Math.min(items.length - 1, Math.round(p * (items.length - 1)));
+    const i = climbing() ? 0 : Math.min(items.length - 1, Math.round(p * (items.length - 1)));
     bar.style.setProperty('--p', (i + 1) / items.length);
     if (i !== current) show((current = i));
   };
