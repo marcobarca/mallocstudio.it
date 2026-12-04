@@ -338,8 +338,32 @@ nav .nav-cta{display:none}
 .pin-bar{margin-top:16px}
 .build-art{max-height:42svh}
 }
-/* Phones: the open service shows its drawing right under its text */
-@media (max-width:860px){
-.svc-item .svc-art{max-width:300px;margin:20px 0 4px}
-.svc .wrap>.svc-art{display:none}
+.svc-bar{display:none}
+/* Phones: "Cosa facciamo" works like "Come lavoriamo": pinned, one service per
+   swipe, its text above its drawing */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+.svc{height:400vh;padding:0}
+.svc>.wrap{position:sticky;top:0;height:100vh;height:100svh;align-content:start;padding-top:92px;row-gap:20px}
+.svc .h2{margin:16px 0 20px}
+.svc-list{border:0;position:relative;min-height:190px}
+.svc-item{position:absolute;inset:0;border:0;padding:0;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,0,1);pointer-events:none}
+.svc-item.active{opacity:1;transform:none}
+.svc-item h3{font-size:26px;line-height:1.15}
+.svc-item p{max-height:none!important;margin-top:12px;color:#A9A9A1}
+.svc-bar{display:block;height:2px;background:#2a2a22;margin-top:8px;position:relative;overflow:hidden}
+.svc-bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--p,.25));transition:transform .5s cubic-bezier(.2,.7,0,1)}
+.svc-art{max-width:300px;max-height:36svh;margin:0 auto}
+}
+.work-bar{display:none}
+/* Phones: "Lavori recenti" pinned too, one project per swipe */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+.work{height:200vh;padding:0;display:block;min-height:0}
+.work>.wrap{position:sticky;top:0;height:100vh;height:100svh;padding-top:92px}
+.work .h2{margin:16px 0 24px}
+.work-grid{position:relative;min-height:460px}
+.case{position:absolute;inset:0 0 auto;margin:0;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,0,1);pointer-events:none}
+.case.cur{opacity:1;transform:none;pointer-events:auto}
+.case p{font-size:15px;line-height:23px}
+.work-bar{display:block;height:2px;background:#2a2a22;margin-top:8px;position:relative;overflow:hidden}
+.work-bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--p,.5));transition:transform .5s cubic-bezier(.2,.7,0,1)}
 }
