@@ -5,7 +5,7 @@
 (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const enabled = () => innerWidth > 860 && !reduced();
-  const pinned = enabled; // "Come lavoriamo" is pinned only on desktop
+  const pinned = () => !reduced(); // "Come lavoriamo" is pinned on every screen
   const sections = () => document.querySelectorAll('header.hero, main > section');
   const DOT_LABELS = { hero: 'Home', servizi: 'Servizi', progetti: 'Progetti', contatti: 'Contatti' };
 

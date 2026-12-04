@@ -6,7 +6,9 @@
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Reveal on scroll, with a small stagger among siblings.
+  // Reveal on scroll, with a small stagger among siblings. Not on phones: with
+  // step scrolling the text must already be there when the screen arrives.
+  if (!matchMedia('(max-width: 860px)').matches) {
   const selector = ['.h2', '.label', '.svc-list', '.svc-item', '.contact .pill', 'footer .wrap'].join(',');
   document.querySelectorAll(selector).forEach((el) => {
     if (el.closest('.hero')) return;
@@ -24,6 +26,7 @@
     { threshold: 0, rootMargin: '0px 0px 35% 0px' },
   );
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  }
 
   // Buttons follow the cursor a little.
   document.querySelectorAll('.pill').forEach((b) => {

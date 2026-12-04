@@ -152,13 +152,13 @@ nav .wrap{transition:height .3s}
 .phase p{margin:0;font-size:18px;line-height:28px;color:#A9A9A1;max-width:40ch}
 .process .pin-bar{background:#2a2a22;margin-top:8px}
 .process .pin-bar i{background:var(--amber)}
-@media (max-width:860px),(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
 .hero>.wrap{grid-template-columns:1fr}
 .process .wrap{grid-template-columns:1fr}
 .phases{min-height:0}
 .phase{position:static;opacity:1;transform:none;margin-bottom:32px}
 }
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
 .process.pin{height:500vh}
 }
 .pin-bar i{transition:transform .5s cubic-bezier(.2,.7,0,1)}
@@ -192,12 +192,12 @@ nav .wrap{transition:height .3s}
 .scenes .nodering{fill:none;stroke:var(--on-dark)}
 .scenes .pk circle{fill:var(--amber)}
 .scenes .pulse{fill:var(--amber);animation:blink 1.2s steps(1) infinite}
-@media (max-width:860px),(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
 .build-art .scene{display:none}
 .build-art .scene[data-p="4"]{display:block;opacity:1}
 .build-art [data-k]{opacity:1!important;stroke-dashoffset:0!important}
 }
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
 .pin{height:420vh;padding:0}
 .pin>.wrap{position:sticky;top:0;height:100vh;align-content:center}
 .pin .h2,.pin .label,.pin .svc-list,.pin .svc-item{opacity:1!important;transform:none!important}
@@ -329,4 +329,17 @@ footer{font-size:13px;line-height:20px}
 }
 @media (max-width:860px){
 nav .nav-cta{display:none}
+}
+/* Phones: "Come lavoriamo" stays pinned, one phase per screen, text above its drawing */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+.process.pin{height:500vh}
+.pin>.wrap{height:100vh;height:100svh;align-content:start;padding-top:92px;row-gap:20px}
+.phases{min-height:200px;margin-top:16px}
+.pin-bar{margin-top:16px}
+.build-art{max-height:42svh}
+}
+/* Phones: the open service shows its drawing right under its text */
+@media (max-width:860px){
+.svc-item .svc-art{max-width:300px;margin:20px 0 4px}
+.svc .wrap>.svc-art{display:none}
 }
