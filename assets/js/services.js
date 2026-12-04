@@ -5,9 +5,22 @@
   const arts = [...document.querySelectorAll('.svc-art svg')];
   if (!items.length) return;
 
+  // On phones the drawing box moves inside the open item, under its text.
+  const box = document.querySelector('.svc-art');
+  const home = box.parentElement;
+  const phone = matchMedia('(max-width: 860px)');
+  let currentItem = 0;
+  const place = () => {
+    const target = phone.matches ? items[currentItem] : home;
+    if (box.parentElement !== target) target.append(box);
+  };
+
   const show = (i) => {
+    currentItem = i;
     items.forEach((el, k) => el.classList.toggle('active', k === i));
     arts.forEach((el, k) => el.classList.toggle('show', k === i));
+    place();
+    fit();
   };
 
   // Only the visitor opens an item: no automatic advance.
@@ -18,13 +31,18 @@
 
   // Drawing text keeps the same pixel size as the page text: --k is the
   // viewBox-to-pixel ratio, used by the SVG font sizes in CSS.
-  const fit = () =>
+  function fit() {
     arts.forEach((svg) => {
       const w = svg.getBoundingClientRect().width;
       if (w) svg.style.setProperty('--k', (svg.viewBox.baseVal.width / w).toFixed(3));
     });
+  }
+  place();
   fit();
-  addEventListener('resize', fit);
+  addEventListener('resize', () => {
+    place();
+    fit();
+  });
 
   // Dashboard drawing: a counter that keeps moving.
   const kpi = document.getElementById('kpi');

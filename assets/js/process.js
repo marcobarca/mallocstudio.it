@@ -11,7 +11,7 @@
   const phases = [...section.querySelectorAll('.phase')];
   const bar = section.querySelector('.pin-bar');
   const N = scenes.length;
-  const pinned = () => innerWidth > 860 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pinned = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const range = (attr) => attr.split(',').map(Number);
   const ins = scenes.map((sc) =>
