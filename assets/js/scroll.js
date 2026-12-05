@@ -23,7 +23,7 @@
       const h = el.offsetHeight;
       const phone = innerWidth <= 860 && !reduced();
       const steps = el.classList.contains('process') && pinned() ? '.scene'
-        : phone && el.classList.contains('svc') ? '.svc-item'
+        : el.classList.contains('svc') && pinned() ? '.svc-item'
         : phone && el.classList.contains('work') ? '.case' : null;
       if (steps) {
         const n = el.querySelectorAll(steps).length;

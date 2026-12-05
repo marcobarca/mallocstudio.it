@@ -1,6 +1,5 @@
-// "Cosa facciamo": on desktop the list switches the drawing on the right when the
-// visitor clicks (or, with a mouse, hovers) an item; on phones the section is
-// pinned and each swipe moves to the next service.
+// "Cosa facciamo": the section is pinned and each scroll step moves to the next
+// service. On desktop a click (or, with a mouse, a hover) also opens an item.
 (() => {
   // While the page climbs on a phone, every section shows its first step.
   const climbing = () => document.documentElement.classList.contains('going-up');
@@ -18,24 +17,33 @@
   // like "Come lavoriamo".
   const section = document.querySelector('.svc');
   const bar = section.querySelector('.svc-bar');
-  const pinned = () =>
-    matchMedia('(max-width: 860px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
+  const pinned = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = () => matchMedia('(max-width: 860px)').matches;
+  let current = 0; // service picked by the scroll position
   const update = () => {
     if (!pinned()) return;
     const r = section.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     const i = climbing() ? 0 : Math.min(items.length - 1, Math.round(p * (items.length - 1)));
     bar.style.setProperty('--p', (i + 1) / items.length);
-    if (i !== current) show((current = i));
+    if (i !== current) {
+      stepped = performance.now();
+      show((current = i));
+    }
   };
+  let stepped = 0;
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
 
   // Only the visitor opens an item: no automatic advance.
   items.forEach((el, i) => {
-    el.addEventListener('click', () => !pinned() && show(i));
-    if (matchMedia('(hover: hover)').matches) el.addEventListener('mouseenter', () => show(i));
+    el.addEventListener('click', () => !(pinned() && phone()) && show(i));
+    // Only a real mouse move opens an item: right after a scroll step the items
+    // reflow under a still pointer, and that must not undo the step.
+    if (matchMedia('(hover: hover)').matches)
+      el.addEventListener('mousemove', () => {
+        if (!el.classList.contains('active') && performance.now() - stepped > 700) show(i);
+      });
   });
 
   // Drawing text keeps the same pixel size as the page text: --k is the
