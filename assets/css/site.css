@@ -380,3 +380,9 @@ nav .nav-cta{display:none}
 }
 /* Phones: while climbing, sections jump to their first step without transitions */
 .going-up .pin-bar i,.going-up .svc-item,.going-up .svc-art svg,.going-up .case,.going-up .phase,.going-up .scenes .scene{transition:none!important}
+
+/* Desktop: "Cosa facciamo" is pinned too, one service per scroll step */
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+.svc{height:400vh;padding:0}
+.svc>.wrap{position:sticky;top:0;height:100vh}
+}
