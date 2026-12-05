@@ -246,7 +246,8 @@ body{background:#0B0B07}
 .svc-art .ring-bg{fill:none;stroke:#3a3a32;stroke-width:6}
 .svc-art .ring{fill:none;stroke:var(--amber);stroke-width:6}
 .svc-art .bar.hi{fill:var(--amber)}
-.svc-art .t{font-size:calc(11px*var(--k,1))!important;letter-spacing:.06em}
+/* Never larger than the boxes drawn for it: on small drawings the text shrinks. */
+.svc-art .t{font-size:min(calc(11px*var(--k,1)),12.5px)!important;letter-spacing:.06em}
 .svc-art .big{font-size:calc(22px*var(--k,1))!important}
 .svc-art .dark-l{stroke:rgba(14,14,8,.55);stroke-width:2;stroke-linecap:round;fill:none}
 .svc-art .wire-fill,.svc-art [fill="currentColor"]{opacity:1!important;transition:none!important}
