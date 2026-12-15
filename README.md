@@ -9,6 +9,7 @@ No build step, no dependencies: plain HTML, CSS and JavaScript.
 
 ```
 index.html            page markup (sections, inline SVG drawings)
+privacy/index.html    privacy policy (URL also set in the Meta app)
 404.html              not-found page (served by GitHub Pages)
 assets/css/site.css   all styles
 assets/js/
