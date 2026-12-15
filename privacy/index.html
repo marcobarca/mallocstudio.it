@@ -12,15 +12,20 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Montserrat:wght@300;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=DM+Mono:wght@400&family=Montserrat:wght@300;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v=10">
+<script src="/assets/js/ui.js?v=8" defer></script>
+<script src="/assets/js/background.js?v=8" defer></script>
 <style>
-  body{color:#B9B9B1}
-  .legal-top,.legal,.legal-foot{max-width:808px;margin:0 auto;padding:0 var(--pad)}
-  .legal-top{display:flex;justify-content:space-between;align-items:center;height:112px}
-  .legal{padding-top:40px;padding-bottom:72px;overflow-wrap:anywhere}
-  .legal h1{font-size:clamp(36px,4.4vw,64px);line-height:1.04;letter-spacing:-.025em;color:var(--on-dark);margin-bottom:28px}
-  .legal h2{font-size:26px;line-height:1.25;color:var(--on-dark);border-top:1px solid #2a2a22;margin-top:48px;padding-top:28px}
+  /* Same two-column layout as the home sections: title pinned on the left, text on the right. */
+  .legal{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start;padding-top:176px;padding-bottom:96px;color:#B9B9B1}
+  .legal-head{position:sticky;top:176px}
+  .legal .label{color:#8C8C84}
+  .legal h1{margin:20px 0 28px;color:var(--on-dark)}
+  .legal-head p{margin:0;font-size:15px;color:#8C8C84}
+  .legal-text{min-width:0;overflow-wrap:anywhere}
+  .legal-text>p:first-child{margin-top:0}
+  .legal h2{font-size:26px;line-height:1.25;color:var(--on-dark);border-top:1px solid #2a2a22;margin-top:48px;padding-top:28px;scroll-margin-top:88px}
   .legal h3{font-size:19px;line-height:1.35;color:var(--on-dark);margin-top:28px}
   .legal p,.legal ul,.legal ol{margin:14px 0 0}
   .legal ul,.legal ol{padding-left:22px}
@@ -28,19 +33,34 @@
   .legal strong{color:var(--on-dark)}
   .legal a{color:var(--on-dark);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
   .legal a:hover{color:var(--amber)}
-  .legal-foot{border-top:1px solid #2a2a22;padding-top:20px;padding-bottom:28px;color:#8C8C84;font-size:14px;line-height:22px}
+  .legal-footer{border-top:1px solid #2a2a22;padding:20px 0;color:#8C8C84}
+  .legal-footer .wrap{align-items:center}
+  @media (max-width:860px){
+    .legal{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:108px;padding-bottom:64px}
+    .legal-head{position:static}
+  }
 </style>
 </head>
 <body>
 
-<div class="legal-top">
+<nav aria-label="Principale"><div class="wrap">
   <a class="logo" href="/"><b>malloc</b><span>studio</span></a>
-  <a class="pill cta" href="/"><span>Torna alla home</span></a>
-</div>
+  <ul>
+    <li><a href="/#servizi">Servizi</a></li>
+    <li><a href="/#metodo">Come lavoriamo</a></li>
+    <li><a href="/#progetti">Progetti</a></li>
+    <li><a href="/#contatti">Contatti</a></li>
+  </ul>
+    <a class="pill cta nav-cta" href="https://calendar.app.google/gnUoNQ11tCs3a1UV8" target="_blank" rel="noopener"><span>Fissa un incontro</span></a>
+</div></nav>
 
-<main class="legal">
-<h1>Informativa sulla privacy</h1>
-<p>Ultimo aggiornamento: 15 dicembre 2026</p>
+<main class="wrap legal">
+<div class="legal-head">
+  <div class="label">Privacy</div>
+  <h1 class="h2">Informativa sulla privacy</h1>
+  <p>Ultimo aggiornamento: 15 dicembre 2026</p>
+</div>
+<div class="legal-text">
 <p>Questa informativa spiega quali dati personali trattiamo, perché, per quanto tempo e come puoi chiederne la cancellazione. Riguarda il sito mallocstudio.it e l'applicazione "Malloc Studio", che permette alle aziende nostre clienti di comunicare con i propri contatti su WhatsApp. È resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).</p>
 
 <h2>1. Chi siamo</h2>
@@ -123,10 +143,15 @@ Per qualsiasi richiesta sui tuoi dati: <a href="mailto:info@mallocstudio.it">inf
 
 <h2>10. Modifiche</h2>
 <p>Se cambiamo questa informativa, pubblichiamo la nuova versione in questa pagina e aggiorniamo la data in alto. Le modifiche importanti vengono comunicate alle aziende clienti via email.</p>
-
+</div>
 </main>
 
-<div class="legal-foot"><b>malloc</b>studio di Marco Barca · Via Francesco Scandone 141, 83100 Avellino (AV) · P.IVA 03260830645</div>
+<footer class="dark legal-footer"><div class="wrap">
+  <span class="logo"><b>malloc</b><span>studio</span></span>
+  <span><b>malloc</b>studio di Marco Barca · Via Francesco Scandone 141, 83100 Avellino (AV) · P.IVA 03260830645 · <a href="mailto:info@mallocstudio.it">info@mallocstudio.it</a> · <a href="/privacy/" aria-current="page">Privacy</a></span>
+</div></footer>
+
+<canvas class="crumple" aria-hidden="true"></canvas>
 
 </body>
 </html>
